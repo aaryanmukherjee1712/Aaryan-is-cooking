@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aaryan</title>
+<title>Aaryan - De Koning</title>
 
 <style>
 body {
@@ -21,7 +21,7 @@ body {
   padding: 20px;
 }
 
-h1 { font-size: 45px; }
+h1 { font-size: 40px; }
 
 img {
   width: 300px;
@@ -41,6 +41,7 @@ button {
   font-size: 22px;
   font-weight: bold;
   cursor: pointer;
+  margin: 10px;
 }
 
 input {
@@ -50,15 +51,15 @@ input {
   font-size: 18px;
   width: 260px;
   max-width: 80vw;
-  margin: 15px;
   text-align: center;
+  margin: 15px;
 }
 
 button:hover {
   background: #987fff;
 }
 
-#nameScreen {
+#nameScreen, #kingScreen {
   display: none;
 }
 </style>
@@ -68,27 +69,24 @@ button:hover {
 
 <div id="home">
   <h1>Ik ben Aaryan</h1>
-
   <img src="aaryan-foto.webp" alt="Aaryan">
-
   <button onclick="start()">START SPEL</button>
 </div>
 
 <div id="nameScreen">
   <h1>Typ je naam</h1>
-
   <form onsubmit="checkName(event)">
-    <input
-      type="text"
-      id="name"
-      placeholder="Jouw naam..."
-      required
-    >
-
+    <input id="name" type="text"
+      placeholder="Jouw naam..." required>
     <br>
-
     <button type="submit">VERDER</button>
   </form>
+</div>
+
+<div id="kingScreen">
+  <h1>👑 JE BENT DE KONING 👑</h1>
+  <p>Welkom, Aaryan!</p>
+  <button onclick="goToGame()">VERDER</button>
 </div>
 
 <script>
@@ -100,11 +98,8 @@ function start() {
 function checkName(event) {
   event.preventDefault();
 
-  const name = document
-    .getElementById("name")
-    .value
-    .trim()
-    .toLowerCase();
+  const name = document.getElementById("name")
+    .value.trim().toLowerCase();
 
   const teachers = [
     "meester",
@@ -115,9 +110,18 @@ function checkName(event) {
   if (teachers.includes(name)) {
     window.location.href =
       "https://masterd.wocus.nl/beheer";
-  } else {
+  } 
+  else if (name === "aaryan") {
+    document.getElementById("nameScreen").style.display = "none";
+    document.getElementById("kingScreen").style.display = "block";
+  } 
+  else {
     window.location.href = "https://wocus.nl";
   }
+}
+
+function goToGame() {
+  window.location.href = "https://wocus.nl";
 }
 </script>
 
