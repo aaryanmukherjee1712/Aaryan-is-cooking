@@ -17,44 +17,109 @@ body {
   background: linear-gradient(135deg, #090910, #24194a);
   color: white;
   font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
 }
 
-h1 {
-  font-size: 55px;
-}
+h1 { font-size: 45px; }
 
 img {
-  width: 350px;
+  width: 300px;
   max-width: 85vw;
-  height: 350px;
+  height: 300px;
   object-fit: cover;
   border-radius: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
-a {
+button {
   background: #7657ff;
   color: white;
-  padding: 20px 50px;
+  padding: 18px 40px;
+  border: none;
   border-radius: 15px;
-  text-decoration: none;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-a:hover {
+input {
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 18px;
+  width: 260px;
+  max-width: 80vw;
+  margin: 15px;
+  text-align: center;
+}
+
+button:hover {
   background: #987fff;
+}
+
+#nameScreen {
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<h1>Ik ben Aaryan</h1>
+<div id="home">
+  <h1>Ik ben Aaryan</h1>
 
-<img src="aaryan-foto.webp" alt="Aaryan">
+  <img src="aaryan-foto.webp" alt="Aaryan">
 
-<a href="https://wocus.nl">START SPEL</a>
+  <button onclick="start()">START SPEL</button>
+</div>
+
+<div id="nameScreen">
+  <h1>Typ je naam</h1>
+
+  <form onsubmit="checkName(event)">
+    <input
+      type="text"
+      id="name"
+      placeholder="Jouw naam..."
+      required
+    >
+
+    <br>
+
+    <button type="submit">VERDER</button>
+  </form>
+</div>
+
+<script>
+function start() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("nameScreen").style.display = "block";
+}
+
+function checkName(event) {
+  event.preventDefault();
+
+  const name = document
+    .getElementById("name")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const teachers = [
+    "meester",
+    "meester richard",
+    "richard"
+  ];
+
+  if (teachers.includes(name)) {
+    window.location.href =
+      "https://masterd.wocus.nl/beheer";
+  } else {
+    window.location.href = "https://wocus.nl";
+  }
+}
+</script>
 
 </body>
 </html>
